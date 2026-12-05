@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141A17">
+<title>角色卡 · AI 跑团</title>
+<link rel="stylesheet" href="/web/sheet.css">
+</head>
+<body>
+
+<header>
+  <button class="iconbtn" onclick="back()" aria-label="返回">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <div class="ttl">
+    <span class="no">COC 7E</span>
+    <h1 class="h1">角色卡</h1>
+  </div>
+  <button class="iconbtn" onclick="rollAll()" title="整卡重掷" aria-label="整卡重掷">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M4.5 12a7.5 7.5 0 111.9 5" stroke-linecap="round"/>
+      <path d="M4.5 6.5V12H10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</header>
+
+<main>
+<div class="cols">
+
+  <!-- 左栏 -->
+  <div>
+    <section class="block act">
+      <div class="block-hd">
+        <span class="idx">01</span><span class="ttl">属性</span>
+        <span class="sp"></span>
+        <button class="btn ghost sm" onclick="rollAttrs()">重掷</button>
+      </div>
+      <div class="attrs" id="attrs"></div>
+      <div class="derived" id="derived"></div>
+      <p class="state" style="margin-top:var(--s2)">点单项可单独重掷。下方小字为半值与五分之一值，用于困难、极难判定。</p>
+    </section>
+
+    <section class="block act">
+      <div class="block-hd">
+        <span class="idx">02</span><span class="ttl">技能</span>
+        <span class="sp"></span>
+        <button class="btn sm" onclick="autoSpend()">一键分配</button>
+      </div>
+      <div class="pts" id="pts"></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="skills" id="skills"></div>
+      <div class="row" style="margin-top:var(--s3)">
+        <input id="addSkill" placeholder="自定义技能（如：开锁 40）" style="flex:1">
+        <button class="btn ghost sm" onclick="addCustom()">添加</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 右栏 -->
+  <aside>
+    <section class="block">
+      <div class="block-hd">
+        <span class="idx">03</span><span class="ttl">身份</span>
+        <span class="sp"></span>
+        <button class="btn ghost sm" onclick="rollName()">换名</button>
+      </div>
+      <div class="grid2">
+        <div class="field full"><label>姓名</label>
+          <input id="f_name" placeholder="林岸" oninput="onEdit('name',this.value)"></div>
+        <div class="field"><label>年龄</label>
+          <input id="f_age" type="number" min="15" max="90" oninput="onEdit('age',this.value)"></div>
+        <div class="field"><label>性别</label>
+          <input id="f_sex" placeholder="男 / 女" oninput="onEdit('sex',this.value)"></div>
+        <div class="field full"><label>职业</label>
+          <select id="f_occ" onchange="onOcc(this.value)"></select></div>
+        <div class="field full"><label>居住地 · 出生地</label>
+          <input id="f_home" placeholder="波士顿 · 阿卡姆" oninput="onEdit('home',this.value)"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-hd">
+        <span class="idx">04</span><span class="ttl">当前状态</span>
+      </div>
+      <div class="cur">
+        <div><div class="k">HP 生命</div><div class="v" id="cur_hp">—</div></div>
+        <div><div class="k">SAN 理智</div><div class="v" id="cur_san">—</div></div>
+        <div><div class="k">MP 魔法</div><div class="v" id="cur_mp">—</div></div>
+      </div>
+      <div class="row" style="margin-top:var(--s2);gap:var(--s1)">
+        <button class="btn ghost sm" style="flex:1" onclick="adjust('hp',-1)">HP −1</button>
+        <button class="btn ghost sm" style="flex:1" onclick="adjust('hp',1)">HP +1</button>
+        <button class="btn ghost sm" style="flex:1" onclick="adjust('san',-1)">SAN −1</button>
+        <button class="btn ghost sm" style="flex:1" onclick="adjust('san',1)">SAN +1</button>
+      </div>
+      <button class="btn ghost wide sm" style="margin-top:var(--s1)" onclick="fullHeal()">回满</button>
+    </section>
+
+    <section class="block">
+      <div class="block-hd">
+        <span class="idx">05</span><span class="ttl">背景</span>
+      </div>
+      <div class="field"><label>外貌</label>
+        <textarea id="b_look" rows="2" placeholder="风衣洗得发白，左手总插在口袋里" oninput="onEdit('look',this.value)"></textarea></div>
+      <div class="field"><label>思想与信念</label>
+        <textarea id="b_idea" rows="2" placeholder="真相必须被记录下来" oninput="onEdit('idea',this.value)"></textarea></div>
+      <div class="field"><label>重要之人</label>
+        <textarea id="b_person" rows="2" placeholder="妹妹，三年前失踪" oninput="onEdit('person',this.value)"></textarea></div>
+      <div class="field"><label>意义非凡之地</label>
+        <textarea id="b_place" rows="2" placeholder="黑山疗养院" oninput="onEdit('place',this.value)"></textarea></div>
+      <div class="field"><label>宝贵之物</label>
+        <textarea id="b_item" rows="2" placeholder="一台老式相机" oninput="onEdit('item',this.value)"></textarea></div>
+      <div class="field"><label>特质</label>
+        <textarea id="b_trait" rows="2" placeholder="遇事先拍照，后逃跑" oninput="onEdit('trait',this.value)"></textarea></div>
+    </section>
+  </aside>
+
+</div>
+</main>
+
+<div class="bar">
+  <button class="btn ghost" onclick="showExport()">导出</button>
+  <button class="btn main" id="btnSave" onclick="saveAndBack()">保存并返回</button>
+</div>
+
+<script src="/web/sheet.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# 本地配置与运行产物
+config.json
+rooms/
+*.pyc
+__pycache__/
+.dsh/
+node_modules/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
